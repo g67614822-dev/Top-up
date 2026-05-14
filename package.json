@@ -1,7 +1,6 @@
 {
   "name": "samy-telaza-407",
   "version": "1.0.0",
-  "description": "SAMY TELAZA 407",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="mg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADMIN - SAMY TELAZA 407</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root { --primary: #6366f1; --accent: #f43f5e; --bg: #0f172a; --card: #1e293b; --border: #334155; --text: #f8fafc; --success: #10b981; --warning: #f59e0b; }
+body { font-family: 'Plus Jakarta Sans', sans-serif; margin: 0; background: var(--bg); color: var(--text); }
+#admin-auth { position: fixed; inset: 0; background: var(--bg); z-index: 5000; display: flex; flex-direction: column; justify-content: center; padding: 40px; align-items: center; }
+.auth-card { background: var(--card); padding: 30px; border-radius: 28px; width: 100%; max-width: 350px; border: 1px solid var(--border); text-align: center; }
+.admin-app { max-width: 450px; margin: auto; min-height: 100vh; display: none; padding-bottom: 100px; }
+header { padding: 25px 20px; background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border); }
+.admin-title { font-weight: 800; font-size: 1.1rem; color: var(--primary); text-transform: uppercase; }
+.stats-container { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 20px; }
+.stat-card { background: var(--card); padding: 20px; border-radius: 24px; border: 1px solid var(--border); }
+.stat-val { display: block; font-size: 1.3rem; font-weight: 800; color: #fff; margin-top: 5px; }
+.stat-label { font-size: 0.6rem; opacity: 0.6; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+.card { background: var(--card); border: 1px solid var(--border); padding: 20px; border-radius: 24px; margin: 15px; }
+input { width: 100%; padding: 16px; background: #0f172a; border: 1px solid var(--border); border-radius: 14px; color: #fff; margin: 10px 0; font-family: inherit; }
+button { border: none; border-radius: 14px; font-weight: 800; cursor: pointer; transition: 0.2s; padding: 16px; width: 100%; }
+.btn-primary { background: var(--primary); color: white; }
+.btn-success { background: var(--success); color: white; padding: 10px 20px; font-size: 0.8rem; width: auto; }
+.order-card { background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 20px; margin: 15px; }
+.admin-nav { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); width: calc(100% - 40px); max-width: 410px; background: rgba(30, 41, 59, 0.95); display: flex; border-radius: 24px; border: 1px solid var(--border); padding: 12px; z-index: 1000; }
+.nav-item { flex: 1; text-align: center; font-size: 0.65rem; color: #64748b; cursor: pointer; }
+.nav-item.active { color: var(--primary); }
+.nav-item i { display: block; font-size: 1.2rem; margin-bottom: 4px; }
+.section-title { padding: 0 20px; font-size: 0.75rem; text-transform: uppercase; color: #94a3b8; font-weight: 800; letter-spacing: 1.5px; margin-top: 25px; }
+.srv-item { display: flex; justify-content: space-between; align-items: center; padding: 15px; background: var(--card); border-radius: 18px; margin-bottom: 10px; border: 1px solid var(--border); }
+.status-btn { padding: 6px 12px; border-radius: 8px; border: none; font-size: 0.65rem; font-weight: 800; cursor: pointer; }
+.online { background: rgba(16, 185, 129, 0.2); color: var(--success); }
+.offline { background: rgba(244, 63, 94, 0.2); color: var(--accent); }
+</style>
+</head>
+<body>
+
+<div id="admin-auth">
+  <div class="auth-card">
+    <div style="font-size: 3.5rem; color: var(--primary); margin-bottom: 20px;"><i class="fas fa-fingerprint"></i></div>
+    <h2 style="margin:0;">ADMIN ACCESS</h2>
+    <input type="password" id="pass-code" placeholder="Code d'accès">
+    <button class="btn-primary" onclick="loginAdmin()">HIDITRA ADMIN</button>
+  </div>
+</div>
+
+<div class="admin-app" id="app">
+  <header>
+    <div class="admin-title" id="header-title">TABLEAU DE BORD</div>
+  </header>
+
+  <div id="pane-dash" class="pane">
+    <div class="stats-container">
+      <div class="stat-card" style="grid-column: span 2; background: linear-gradient(135deg, var(--primary), #4338ca);">
+        <span class="stat-label" style="color:rgba(255,255,255,0.7)">Vola maty Total</span>
+        <span class="stat-val" id="stat-money">0 Ar</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Miandry</span>
+        <span class="stat-val" id="stat-pending" style="color: var(--warning);">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Clients</span>
+        <span class="stat-val" id="stat-users">0</span>
+      </div>
+    </div>
+
+    <div class="section-title"><i class="fas fa-bolt"></i> Action ilaina maika</div>
+    <div id="urgent-list"></div>
+  </div>
+
+  <div id="pane-services" class="pane" style="display:none;">
+    <div class="section-title"><i class="fas fa-toggle-on"></i> Activé Désactivé Tolotra</div>
+    <div id="services-control-list" style="margin:15px;"></div>
+  </div>
+
+  <div id="pane-settings" class="pane" style="display:none;">
+    <div class="section-title"><i class="fas fa-cog"></i> Paramètres Admin</div>
+    <div class="card">
+      <h4>Modifier contact admin</h4>
+      <input id="admin-name" placeholder="Nom">
+      <input id="admin-mvola" placeholder="Numéro Mvola">
+      <input id="admin-orange" placeholder="Numéro Orange">
+      <button class="btn-primary" onclick="updateSettings()">Sauvegarder</button>
+    </div>
+    <div class="card">
+      <h4>Changer mot de passe admin</h4>
+      <input type="password" id="old-pass" placeholder="Ancien code">
+      <input type="password" id="new-pass" placeholder="Nouveau code">
+      <button class="btn-primary" onclick="changePassword()">Changer</button>
+    </div>
+  </div>
+
+  <div id="pane-all" class="pane" style="display:none;">
+    <div class="section-title"><i class="fas fa-history"></i> Tantara rehetra</div>
+    <div id="all-list"></div>
+  </div>
+
+  <nav class="admin-nav">
+    <div class="nav-item active" onclick="showPane('dash', this)"><i class="fas fa-home"></i>DASH</div>
+    <div class="nav-item" onclick="showPane('services', this)"><i class="fas fa-tasks"></i>SOKAJY</div>
+    <div class="nav-item" onclick="showPane('settings', this)"><i class="fas fa-cog"></i>SETTINGS</div>
+    <div class="nav-item" onclick="showPane('all', this)"><i class="fas fa-database"></i>REHETRA</div>
+    <div class="nav-item" onclick="location.reload()"><i class="fas fa-power-off"></i>OUT</div>
+  </nav>
+</div>
+
+<script>
+const API = "";
+
+async function loginAdmin() {
+  const code = document.getElementById('pass-code').value;
+  const res = await fetch(API + "/api/admin/login", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({code}) });
+  const data = await res.json();
+  if (data.ok) {
+    document.getElementById('admin-auth').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+    loadData();
+  } else { alert("Code diso!"); }
+}
+
+function showPane(pane, el) {
+  document.querySelectorAll('.pane').forEach(p => p.style.display = 'none');
+  document.getElementById('pane-' + pane).style.display = 'block';
+  document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('header-title').innerText = pane === 'services'? 'FITANTANANA TOLOTRA' : pane === 'settings'? 'SETTINGS' : pane === 'all'? 'TANTARA REHETRA' : 'TABLEAU DE BORD';
+  if (pane === 'services') renderServices();
+  else if (pane === 'settings') loadSettings();
+  else loadData();
+}
+
+async function loadData() {
+  const stats = await fetch(API + "/api/admin/stats").then(r => r.json());
+  document.getElementById('stat-money').innerText = stats.money.toLocaleString() + " Ar";
+  document.getElementById('stat-pending').innerText = stats.pending;
+  document.getElementById('stat-users').innerText = stats.users;
+
+  const orders = await fetch(API + "/api/admin/orders").then(r => r.json());
+  document.getElementById('urgent-list').innerHTML = orders.length? orders.map(o => orderCard(o, true)).join('') : '<p style="text-align:center; opacity:0.3; padding:40px;">Tsy misy baiko miandry</p>';
+
+  const all = await fetch(API + "/api/admin/all").then(r => r.json());
+  document.getElementById('all-list').innerHTML = all.map(o => orderCard(o, false)).join('');
+}
+
+function orderCard(o, showBtn) {
+  return `
+    <div class="order-card">
+      <div style="display:flex; justify-content:space-between;">
+        <span style="font-weight:800; color:var(--primary)">${o.name} ${o.phone}</span>
+        <b style="color:${o.amount > 0? 'var(--success)' : 'var(--accent)'}">${o.amount > 0? '+' : ''}${o.amount.toLocaleString()} Ar</b>
+      </div>
+      <div style="margin:10px 0; font-size:0.85rem; background:rgba(0,0,0,0.2); padding:12px; border-radius:12px;">
+        <b>TYPE:</b> ${o.type} | <b>SERVICE:</b> ${o.service || 'RECHARGE'}<br>
+        ${o.ref? `<b>REF:</b> ${o.ref}<br>` : ''}
+        ${o.url? `<b>LINK:</b> <small style="word-break:break-all;">${o.url}</small><br>` : ''}
+        ${o.qty? `<b>QTY:</b> ${o.qty}` : ''}
+      </div>
+      ${showBtn? `<button class="btn-success" onclick="approve(${o.id})">APPROUVER</button>` : ''}
+    </div>
+  `;
+}
+
+async function approve(id) {
+  await fetch(API + "/api/admin/approve", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({id}) });
+  loadData();
+}
+
+async function renderServices() {
+  const res = await fetch(API + "/api/services");
+  const services = await res.json();
+  const box = document.getElementById('services-control-list');
+  box.innerHTML = '';
+  ['fb', 'tt'].forEach(cat => {
+    box.innerHTML += `<h4 style="color:var(--primary); margin: 20px 0 10px;">${cat.toUpperCase()}</h4>`;
+    services[cat].forEach(s => {
+      box.innerHTML += `
+        <div class="srv-item">
+          <span>${s.name}</span>
+          <button class="status-btn ${s.status}" onclick="toggleSrv(${s.id}, '${s.status==='online'?'offline':'online'}')">
+            ${s.status.toUpperCase()}
+          </button>
+        </div>
+      `;
+    });
+  });
+}
+
+async function toggleSrv(id, status) {
+  await fetch(API + "/api/admin/toggle-service", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({id, status}) });
+  renderServices();
+}
+
+async function loadSettings() {
+  const s = await fetch(API + "/api/settings").then(r => r.json());
+  document.getElementById('admin-name').value = s.admin_name;
+  document.getElementById('admin-mvola').value = s.admin_mvola;
+  document.getElementById('admin-orange').value = s.admin_orange;
+}
+
+async function updateSettings() {
+  await fetch(API + "/api/admin/update-settings", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      admin_name: document.getElementById('admin-name').value,
+      admin_mvola: document.getElementById('admin-mvola').value,
+      admin_orange: document.getElementById('admin-orange').value
+    })
+  });
+  alert("Sauvegardé");
+}
+
+async function changePassword() {
+  const old_code = document.getElementById('old-pass').value;
+  const new_code = document.getElementById('new-pass').value;
+  if (!old_code ||!new_code) return alert("Remplis les 2 champs");
+
+  const res = await fetch(API + "/api/admin/change-password", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({old_code, new_code})
+  });
+  const data = await res.json();
+  alert(data.success? "Mot de passe changé!" : data.error);
+}
+</script>
+</body>
+</html>

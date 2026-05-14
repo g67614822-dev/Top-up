@@ -1,0 +1,68 @@
+{
+  "users": [
+    {
+      "id": 1778774515319,
+      "name": "Tsila",
+      "phone": "0337871134",
+      "solde": 4700
+    }
+  ],
+  "history": [
+    {
+      "id": 1778774615800,
+      "user_id": 1778774515319,
+      "type": "Recharge",
+      "ref": "192837",
+      "amount": 5000,
+      "status": "Success",
+      "created_at": "2026-05-14T16:03:35.800Z"
+    },
+    {
+      "id": 1778774693549,
+      "user_id": 1778774515319,
+      "type": "Boost",
+      "service": "Facebook Likes",
+      "url": "https://token-gaming.onrender.com",
+      "qty": "200",
+      "amount": -300,
+      "status": "Waiting",
+      "created_at": "2026-05-14T16:04:53.549Z"
+    }
+  ],
+  "services": [
+    {
+      "id": 1,
+      "cat": "fb",
+      "name": "Facebook Likes",
+      "rate": 1.5,
+      "status": "online"
+    },
+    {
+      "id": 2,
+      "cat": "fb",
+      "name": "Facebook Followers",
+      "rate": 5,
+      "status": "online"
+    },
+    {
+      "id": 3,
+      "cat": "tt",
+      "name": "TikTok Followers",
+      "rate": 15,
+      "status": "online"
+    },
+    {
+      "id": 4,
+      "cat": "tt",
+      "name": "TikTok Likes",
+      "rate": 8,
+      "status": "online"
+    }
+  ],
+  "settings": {
+    "admin_code": "tsila123",
+    "admin_name": "MOUNA ESSA ALIDA",
+    "admin_mvola": "034 54 004 08",
+    "admin_orange": "037 28 696 44"
+  }
+}
